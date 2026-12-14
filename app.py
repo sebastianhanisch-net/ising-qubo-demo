@@ -71,6 +71,17 @@ with st.container(key="kopf"):
     st.title("🧩 Aus einem Problem wird eine Matrix")
 st.markdown(TX.EINLEITUNG)
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/problem-als-matrix-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Die Demo schreibt Aufgaben als Tabelle, genauer als Matrix: eine Zahl je Ja/Nein-Entscheidung und eine je Paar von Entscheidungen. Das heißt **QUBO**. Das **Ising-Modell** aus der Physik schreibt dieselbe Funktion mit Plus und Minus statt Ja und Nein. Die Demo rechnet nach, dass beide Schreibweisen für jede Belegung dieselbe Energie ergeben, und zeigt drei typische Fehler bei der Umrechnung. Dann zählt sie, wie oft der beste Zustand nicht eindeutig ist. Das Spiegelbild einer besten Lösung, bei dem alle Entscheidungen vertauscht sind, zählt dabei nicht mit, andere Gleichstände schon. Die Messungen gelten für zufällig erzeugte, erfundene Aufgaben, nicht für andere Netze.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/problem-als-matrix-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert Aus einem Problem wird eine Matrix", expanded=True):
     st.markdown(TX.SO_FUNKTIONIERT)
 
@@ -262,6 +273,25 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
     st.markdown(TX.annahmen_grenzen())
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/problem-als-matrix-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist ein Problem (ein Graph, Zahlen, eine Matrix). Gesucht sind seine Grundzustände, die Belegungen mit der kleinsten Energie, und wie viele es gibt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $x_i \in \{0,1\}$, $s_i \in \{-1,+1\}$ | Ja/Nein-Entscheidung und Spin; $x = (1+s)/2$ |
+| $Q_{ij}$, $c$ | Matrix und Konstante des QUBO (obere Dreiecksmatrix) |
+| $h_i$, $J_{ij}$, $c'$ | Feld, Kopplungen und Konstante des Ising |
+| $g$ | Zahl der Grundzustände im Raum aller $2^n$ Belegungen |
+| $k$ | Zahl der Zusammenhangskomponenten (ein Knoten ohne Kante zählt als eine) |
+| $w_{ij}$ | Gewicht der Kante $\{i,j\}$ (1 bis $W$) |
+| $a_i$, $A$ | Zahlen der Zahlenpartition und ihre Summe |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/problem-als-matrix-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(TX.MATHE)
 
 st.markdown("---")
