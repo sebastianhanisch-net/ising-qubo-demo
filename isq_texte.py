@@ -92,7 +92,7 @@ _GRENZEN_TABELLE = """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
 | **Alle 2ⁿ Belegungen werden aufgezählt (n ≤ 20)** | Der Aufwand wächst mit 2ⁿ; für n = 30 wären es 1.073.741.824 Belegungen. Größere Instanzen sind hier nicht gemessen. | das Stück zum Vergleich von Annealing und exaktem Lösen |
-| **Zahlen der Zahlenpartition bis 2²⁰ (b ≤ 20)** | Die float64-Rechnung weicht nach Messung mit 14 und 20 Zahlen erst ab etwa b = 24 ab (bei 7 Zahlen mit b = 30 weichen Belegungen ab); b ≤ 20 hält Abstand dazu, der Matrixprüfer verweigert b > 20. | – |
+| **Zahlen der Zahlenpartition bis 2²⁰ (b ≤ 20)** | Die float64-Rechnung weicht nach Messung (eine Instanz je Fall) mit 14 und 20 Zahlen erst ab etwa b = 24 ab, mit 7 Zahlen erst ab etwa b = 26; b ≤ 20 hält Abstand dazu, der Matrixprüfer verweigert b > 20. | – |
 | **Zufallsgraphen G(n, p), Kantengewichte gleichverteilt 1 bis W** | Andere Graphfamilien (Gitter, reguläre Graphen) sind nicht gemessen; die Anteile gelten nur für diese Erzeuger. | – |
 | **Nur Instanzen mit n zwischen 12 und 20 (Max-Cut)** | Für größere n sagt die Tabelle nichts; die Anteile streuen je Zelle (Standardfehler höchstens etwa @SE@, in der kleinsten Zelle sind @MC@ Graphen zusammenhängend). | – |
 | **Strafgewicht A = 2 bei der unabhängigen Menge** | Bei A = 1 hat das Fünfeck einen unzulässigen Grundzustand (Beispiel 5 mit A = 1 im Test). | das Stück zum Strafgewicht |
@@ -105,11 +105,10 @@ wird mit `==` geprüft. Die Zähleinheit ist die Instanz („k von m“); Grundz
 
 **Grenzen.** Max-Cut nur als Zufallsgraph G(n, p) mit n = 12 bis 20 und p = 0,1 bis 0,9; bei p = 0,1 sind nur @P01K@ von @P01N@ Graphen (Gewichte 1) zusammenhängend, dort wird kein Anteil angegeben. Die Zahlenpartition nur mit b ≤ 20 und
 paarweise verschiedenen Zahlen. Die Deutung der Nullgewinn-Knoten (siehe Versuch 1) ist ein Satz für den Fall, dass es einen gibt, und eine Zählung, wie oft es ihn gibt; warum die Entartung bei dichten Graphen entsteht,
-ist hier **nicht gemessen** (Vermutung: viele gleichwertige ausgeglichene Teilungen). Der Übergang der Zahlenpartition bei b/n etwa 0,8 bis 0,9 liegt je nach n an anderer Stelle und ist grob (Raster bis 0,2 breit).
+ist hier **nicht gemessen** (Vermutung: viele gleichwertige ausgeglichene Teilungen). Bei der Zahlenpartition sinkt der Anteil für n = 10, 14, 18 und 20 jeweils zwischen zwei Rasterpunkten im Bereich b/n = 0,78 bis 0,93 unter die Hälfte (Abstand dort 0,10 bis 0,14); ob sich diese Stelle mit n verschiebt, ist damit nicht belegt.
 Laufzeiten gelten für diese Implementierung auf dem Rechner der Messung, nicht für andere.
 
-**Bekannte Probleme und Unsicherheiten.** Die App ist nur an erfundenen Beispielen und mit AppTest geprüft, nicht mit echten Mausklicks im Browser. Die Literaturangaben (Lucas 2014; Barahona 1982; Rosenberg 1975; Newman;
-Mertens; Gent und Walsh) wurden nicht im Volltext gelesen und sind vor einer Veröffentlichung am Original zu prüfen.
+**Bekannte Probleme und Unsicherheiten.** Die App ist nur an erfundenen Beispielen und mit AppTest geprüft, nicht mit echten Mausklicks im Browser.
 """
 
 
@@ -159,8 +158,7 @@ $$\text{Bahnen} = g / 2^{k}$$
 **Satz (Nullgewinn-Knoten).** Hat ein Grundzustand einen Knoten mit mindestens einer Kante, dessen Flip den Schnitt nicht ändert, dann ist Bahnen $> 1$: der Flip ergibt einen weiteren Grundzustand, der keine Spiegelung ist.
 Ohne die Bedingung „mindestens eine Kante“ ist der Satz falsch (Kante plus isolierter Knoten: $g = 4$, Bahnen 1).
 
-**Literatur** (nicht im Volltext gelesen, vor Veröffentlichung am Original prüfen): Lucas, *Ising formulations of many NP problems*, Frontiers in Physics 2 (2014) (Teile gelesen); Barahona, *On the computational complexity of Ising spin glass models*,
-J. Phys. A 15 (1982) (Kurzfassung); Rosenberg 1975; Newman (Modularität); Mertens sowie Gent und Walsh (Zahlenpartition; nach Sekundärquellen liegt der Übergang der Existenz perfekter Zerlegungen bei $b/n \approx 1$ für große $n$; hier wird dagegen „mehr als eine beste Zerlegung“ gemessen, eine andere Größe).
+**Literatur.** Lucas, *Ising formulations of many NP problems*, Frontiers in Physics 2 (2014), arXiv:1302.5843 (Lucas schreibt die Energie mit Minuszeichen vor $J$ und $h$, Gl. (3): beim Übernehmen die Vorzeichen umkehren); Boros und Gruber, arXiv:1404.6538 (Ersetzung eines Produkts nach Rosenberg 1975); Newman, arXiv:physics/0602124 (Modularität in Spin-Form); Mertens, arXiv:cond-mat/0310317: Für gleichverteilte Zahlen mit $b = \kappa n$ Bits und große $n$ gibt es typischerweise unterhalb von $\kappa_c = 1 - \frac{\log_2 n}{2n} - \frac{\log_2(\pi/6)}{2n}$ exponentiell viele perfekte Zerlegungen und darüber keine (Gl. (11)); hier wird dagegen „mehr als eine beste Zerlegung“ gemessen, eine andere Größe.
 """
 
 

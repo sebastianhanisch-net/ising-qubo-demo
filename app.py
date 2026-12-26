@@ -210,7 +210,7 @@ else:
         r3 = _npp(int(n3), int(b3), int(m3), int(seed3))
     zeige(EV.verdict_zerlegungen(int(n3), int(b3), r3["m"], r3["bahnen_gt_1"], r3["median"]))
     st.plotly_chart(build_anteil_b(r3, int(n3), int(b3)), width="stretch", key="anteil_b_chart")
-    st.caption("Linien: eingefrorene Tabelle (nur b bis 20; n = 10: 300 Instanzen je Zelle, n = 14: 200, n = 18: 100, n = 20: 60). Stern: gerade gerechnet. Der Übergang liegt je nach n bei etwas anderem b/n und ist grob (Raster bis 0,2 breit).")
+    st.caption("Linien: eingefrorene Tabelle (nur b bis 20; n = 10: 300 Instanzen je Zelle, n = 14: 200, n = 18: 100, n = 20: 60). Stern: gerade gerechnet. Unter die Hälfte sinkt der Anteil für alle vier n zwischen b/n = 0,78 und 0,93; ob sich diese Stelle mit n verschiebt, zeigt das Raster nicht.")
 
 st.markdown("---")
 

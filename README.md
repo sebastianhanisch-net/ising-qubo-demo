@@ -110,7 +110,7 @@ Warum die Entartung bei p = 0,9 meist ohne Nullgewinn-Knoten auftritt, ist **nic
 | 20 | 20 | 1,00 | 60 | 10/60 = 0,17 |
 <!-- END tabelle_npp -->
 
-Der Anteil fällt mit b/n; wo er unter die Hälfte sinkt, liegt je nach n bei etwas anderem b/n (grob: Raster bis 0,2 breit); die Lage zwischen b/n = 0,8 und 0,9 gilt für n = 10, 14, 18 und 20. Der „Phasenübergang bei b/n ≈ 1“ der Literatur (nach Sekundärquellen: Übergang der Existenz perfekter Zerlegungen für große n) betrifft eine andere Größe als hier gemessen wird („mehr als eine beste Zerlegung“) und wird hier **nicht** als eigene Messung behauptet.
+Der Anteil fällt mit b/n. Unter die Hälfte sinkt er für n = 10, 14, 18 und 20 jeweils zwischen zwei Rasterpunkten im Bereich b/n = 0,78 bis 0,93 (Abstand dort 0,10 bis 0,14); ob sich diese Stelle mit n verschiebt, ist damit nicht belegt. Mertens ([arXiv cond-mat/0310317](https://arxiv.org/abs/cond-mat/0310317), Gl. (11)) leitet für gleichverteilte Zahlen und große n ab, bei welchem b/n typischerweise die perfekten Zerlegungen verschwinden (κ_c = 1 − log₂n/(2n) − log₂(π/6)/(2n)). Das betrifft die Existenz perfekter Zerlegungen, nicht die hier gemessene Größe („mehr als eine beste Zerlegung“), und ist hier nicht nachgemessen.
 
 **5. Die Umrechnung selbst:** In jeder gemessenen Max-Cut-Instanz stimmen QUBO und Ising (umgerechnet und direkt aufgestellt) in allen 2ⁿ Belegungen überein. Bei der Zahlenpartition ist das nur für die ersten 3 Instanzen je Zelle mit n = 10 und 14 mit der Matrix geprüft (Zellen mit n = 18 und 20 gar nicht; die Zählung der Zerlegungen stammt dort aus den Teilsummen, ohne Matrix); die Messdatei enthält die Zahl der Prüfungen (`meta`) und `tests/test_claims.py` prüft sie neu für die kleinen Zellen (`tools/isq_make_tables.py --check`).
 
@@ -129,7 +129,7 @@ Der Anteil fällt mit b/n; wo er unter die Hälfte sinkt, liegt je nach n bei et
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
 | **Alle 2ⁿ Belegungen werden aufgezählt (n ≤ 20)** | Der Aufwand wächst mit 2ⁿ; für n = 30 wären es 1.073.741.824 Belegungen. Größere Instanzen sind hier nicht gemessen. | das Stück zum Vergleich von Annealing und exaktem Lösen |
-| **Zahlen der Zahlenpartition bis 2²⁰ (b ≤ 20)** | Die float64-Rechnung weicht nach Messung mit 14 und 20 Zahlen erst ab etwa b = 24 ab (bei 7 Zahlen mit b = 30 weichen Belegungen ab); b ≤ 20 hält Abstand dazu, der Matrixprüfer verweigert b > 20. | – |
+| **Zahlen der Zahlenpartition bis 2²⁰ (b ≤ 20)** | Die float64-Rechnung weicht nach Messung (eine Instanz je Fall) mit 14 und 20 Zahlen erst ab etwa b = 24 ab, mit 7 Zahlen erst ab etwa b = 26; b ≤ 20 hält Abstand dazu, der Matrixprüfer verweigert b > 20. | – |
 | **Zufallsgraphen G(n, p), Kantengewichte gleichverteilt 1 bis W** | Andere Graphfamilien (Gitter, reguläre Graphen) sind nicht gemessen; die Anteile gelten nur für diese Erzeuger. | – |
 | **Nur Instanzen mit n zwischen 12 und 20 (Max-Cut)** | Für größere n sagt die Tabelle nichts; die Anteile streuen je Zelle (Standardfehler höchstens etwa 0,07, in der kleinsten Zelle sind 23 Graphen zusammenhängend). | – |
 | **Strafgewicht A = 2 bei der unabhängigen Menge** | Bei A = 1 hat das Fünfeck einen unzulässigen Grundzustand (Beispiel 5 mit A = 1 im Test). | das Stück zum Strafgewicht |
@@ -144,11 +144,10 @@ wird mit `==` geprüft. Die Zähleinheit ist die Instanz („k von m“); Grundz
 
 **Grenzen.** Max-Cut nur als Zufallsgraph G(n, p) mit n = 12 bis 20 und p = 0,1 bis 0,9; bei p = 0,1 sind nur 12 von 520 Graphen (Gewichte 1) zusammenhängend, dort wird kein Anteil angegeben. Die Zahlenpartition nur mit b ≤ 20 und
 paarweise verschiedenen Zahlen. Die Deutung der Nullgewinn-Knoten (siehe Versuch 1) ist ein Satz für den Fall, dass es einen gibt, und eine Zählung, wie oft es ihn gibt; warum die Entartung bei dichten Graphen entsteht,
-ist hier **nicht gemessen** (Vermutung: viele gleichwertige ausgeglichene Teilungen). Der Übergang der Zahlenpartition bei b/n etwa 0,8 bis 0,9 liegt je nach n an anderer Stelle und ist grob (Raster bis 0,2 breit).
+ist hier **nicht gemessen** (Vermutung: viele gleichwertige ausgeglichene Teilungen). Bei der Zahlenpartition sinkt der Anteil für n = 10, 14, 18 und 20 jeweils zwischen zwei Rasterpunkten im Bereich b/n = 0,78 bis 0,93 unter die Hälfte (Abstand dort 0,10 bis 0,14); ob sich diese Stelle mit n verschiebt, ist damit nicht belegt.
 Laufzeiten gelten für diese Implementierung auf dem Rechner der Messung, nicht für andere.
 
-**Bekannte Probleme und Unsicherheiten.** Die App ist nur an erfundenen Beispielen und mit AppTest geprüft, nicht mit echten Mausklicks im Browser. Die Literaturangaben (Lucas 2014; Barahona 1982; Rosenberg 1975; Newman;
-Mertens; Gent und Walsh) wurden nicht im Volltext gelesen und sind vor einer Veröffentlichung am Original zu prüfen.
+**Bekannte Probleme und Unsicherheiten.** Die App ist nur an erfundenen Beispielen und mit AppTest geprüft, nicht mit echten Mausklicks im Browser.
 <!-- END annahmen -->
 
 ## Befunde und Korrekturen gegenüber dem Plan
@@ -160,7 +159,7 @@ Mertens; Gent und Walsh) wurden nicht im Volltext gelesen und sind vor einer Ver
 
 ## Tests
 
-200 Tests (`pytest tests -q`), ohne Netz und ohne Laufzeit-Abhängigkeit außer numpy, streamlit und plotly: Handbeispiele und Eigenschaften (`tests/test_model.py`, `tests/test_rng.py`), Orakel gegen die Definition in reinem Python mit Brüchen (`tests/test_oracle_ising_qubo.py`), alle Verdikte als reine Funktionen (`tests/test_verdicts.py`), Voreinstellungen samt ihren Aussagen (`tests/test_presets.py`), Randfälle (`tests/test_edge_cases.py`), die Zahlen der Kernbotschaft, der Befundtabellen und der Grenzen (`tests/test_claims.py`; verbale Folgerungen prüfen die Tests nur, soweit sie als Zahlenregel dort stehen, Zahlen zur Literatur gar nicht), App mit AppTest an allen Reglerrändern und mit jeder Voreinstellung (`tests/test_app.py`, `tests/test_layout.py`, dazu die gemeinsame Vorlage `tests/test_app_smoke.py`), Neu-Rechnen der kleinen Zellen der eingefrorenen Datei (`tests/test_tools.py`). Laufzeiten stehen hier nicht, sie hängen von Rechner und Last ab.
+201 Tests (`pytest tests -q`), ohne Netz und ohne Laufzeit-Abhängigkeit außer numpy, streamlit und plotly: Handbeispiele und Eigenschaften (`tests/test_model.py`, `tests/test_rng.py`), Orakel gegen die Definition in reinem Python mit Brüchen (`tests/test_oracle_ising_qubo.py`), alle Verdikte als reine Funktionen (`tests/test_verdicts.py`), Voreinstellungen samt ihren Aussagen (`tests/test_presets.py`), Randfälle (`tests/test_edge_cases.py`), die Zahlen der Kernbotschaft, der Befundtabellen und der Grenzen (`tests/test_claims.py`; verbale Folgerungen prüfen die Tests nur, soweit sie als Zahlenregel dort stehen, Zahlen zur Literatur gar nicht), App mit AppTest an allen Reglerrändern und mit jeder Voreinstellung (`tests/test_app.py`, `tests/test_layout.py`, dazu die gemeinsame Vorlage `tests/test_app_smoke.py`), Neu-Rechnen der kleinen Zellen der eingefrorenen Datei (`tests/test_tools.py`). Laufzeiten stehen hier nicht, sie hängen von Rechner und Last ab.
 
 ## Dateistruktur
 
@@ -186,13 +185,10 @@ Kein Annealing und keine Löser (Gegenstand eines anderen Stücks), keine Strafg
 
 ## Literatur
 
-Nicht im Volltext gelesen; Angaben aus Sekundärquellen oder Teilen, vor Veröffentlichung am Original zu prüfen:
-
-* A. Lucas, „Ising formulations of many NP problems“, Frontiers in Physics 2:5, 2014: die Formulierungen als Ising, Strafgewichte (Teile gelesen).
-* F. Barahona, „On the computational complexity of Ising spin glass models“, Journal of Physics A 15, 1982: Max-Cut und Ising ohne Feld (Kurzfassung).
-* I. G. Rosenberg, „Reduction of bivalent maximization to the quadratic case“, 1975: die Ersetzung eines Produkts (nur Name und Idee).
-* M. E. J. Newman, Modularität von Graphen: die Spin-Form (nur Name und Idee).
-* S. Mertens sowie I. P. Gent und T. Walsh: Zahlenpartition und ihr Übergang (nur Name und Idee).
+* A. Lucas, „Ising formulations of many NP problems“, Frontiers in Physics 2:5, 2014 ([arXiv 1302.5843](https://arxiv.org/abs/1302.5843)): Aufgaben als Ising-Modell mit Straftermen, darunter die Zahlenpartition. Lucas schreibt die Energie mit Minuszeichen vor J und h (Gl. (3)); beim Übernehmen sind die Vorzeichen umzukehren.
+* E. Boros, A. Gruber, „On quadratization of pseudo-boolean functions“ ([arXiv 1404.6538](https://arxiv.org/abs/1404.6538)): die Ersetzung eines Produkts durch eine neue Variable mit Strafterm, dort nach Rosenberg (1975).
+* M. E. J. Newman, „Modularity and community structure in networks“ ([arXiv physics/0602124](https://arxiv.org/abs/physics/0602124)): die Modularität in Spin-Form (Gl. (1)).
+* S. Mertens, „The easiest hard problem: number partitioning“ ([arXiv cond-mat/0310317](https://arxiv.org/abs/cond-mat/0310317)): der Übergang bei den perfekten Zerlegungen (Gl. (11)).
 
 ## Lokal ausführen
 

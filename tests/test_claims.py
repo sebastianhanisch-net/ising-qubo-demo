@@ -252,13 +252,28 @@ def _npp_float64_abweichungen(n, b, t=0):
     return int(np.count_nonzero(E != (d * d).astype(np.float64)))
 
 
+def test_zahlenpartition_halbwertsstelle_liegt_fuer_jedes_n_zwischen_078_und_093():
+    """Text: „für n = 10, 14, 18 und 20 jeweils zwischen zwei Rasterpunkten im Bereich b/n = 0,78 bis 0,93 unter die Hälfte (Abstand dort 0,10 bis 0,14)“."""
+    zellen = D.npp_zellen()
+    assert sorted({z["n"] for z in zellen}) == [10, 14, 18, 20]
+    for n in (10, 14, 18, 20):
+        reihe = sorted((z["b"] / z["n"], z["bahnen_gt_1"] / z["N"]) for z in zellen if z["n"] == n)
+        i = next(k for k, (_, anteil_) in enumerate(reihe) if anteil_ < 0.5)
+        unten, oben = reihe[i - 1][0], reihe[i][0]
+        assert all(anteil_ < 0.5 for _, anteil_ in reihe[i:])
+        assert 0.775 <= unten < oben <= 0.935 and 0.095 <= oben - unten <= 0.145, n
+    satz = "zwischen zwei Rasterpunkten im Bereich b/n = 0,78 bis 0,93"
+    assert satz in TX.annahmen_grenzen() and satz in README
+
+
 def test_float64_weicht_erst_ab_etwa_b_24_ab_und_b_20_haelt_abstand():
-    """Grenzen-Tabelle: „weicht nach Messung mit 14 und 20 Zahlen erst ab etwa b = 24 ab“ (Zufalls-Seed-Reihe 9999, erste Instanz je Zeile; bei 7 Zahlen erst ab b = 25 bis 26)."""
+    """Grenzen-Tabelle: „weicht nach Messung mit 14 und 20 Zahlen erst ab etwa b = 24 ab“ (Zufalls-Seed-Reihe 9999, erste Instanz je Zeile; mit 7 Zahlen erst ab etwa b = 26)."""
     for n in (14, 20):
         for b in (20, 21, 22, 23):
             assert _npp_float64_abweichungen(n, b) == 0, (n, b)
         assert _npp_float64_abweichungen(n, 24) > 0, n
-    assert _npp_float64_abweichungen(7, 20) == 0 and _npp_float64_abweichungen(7, 30) > 0  # das Beispiel der Tabelle
+    assert _npp_float64_abweichungen(7, 24) == 0 and _npp_float64_abweichungen(7, 26) > 0  # mit 7 Zahlen später als mit 14 und 20
+    assert "mit 7 Zahlen erst ab etwa b = 26" in TX.grenzen_tabelle() and "mit 7 Zahlen erst ab etwa b = 26" in README
     assert "erst ab etwa b = 24 ab" in TX.grenzen_tabelle() and "erst ab etwa b = 24 ab" in README
     assert "float64 ist dann nicht mehr exakt" not in README and "darüber nicht mehr exakt" not in README
 
@@ -278,8 +293,8 @@ def test_so_funktioniert_behauptet_keine_lehrbuchallaussage_und_keine_neuheit():
 
 
 def test_literatur_phasenuebergang_nennt_die_andere_groesse():
-    assert "bei $b/n \\approx 1$ für große $n$; hier wird dagegen „mehr als eine beste Zerlegung“ gemessen" in TX.MATHE
-    assert "betrifft eine andere Größe als hier gemessen wird" in README
+    assert "(Gl. (11)); hier wird dagegen „mehr als eine beste Zerlegung“ gemessen, eine andere Größe" in TX.MATHE
+    assert "nicht die hier gemessene Größe („mehr als eine beste Zerlegung“)" in README
 
 
 def test_plattformaussage_nur_so_weit_geprueft():
